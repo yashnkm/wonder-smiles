@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Wonder Smiles - Coming Soon</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+
+<!-- Lenis Smooth Scroll -->
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+
+<!-- GSAP -->
+<script src="https://unpkg.com/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/gsap@3.12.5/dist/TextPlugin.min.js"></script>
+
+<style type="text/tailwindcss">
+        :root {
+            --primary-color: #30bae8;
+            --secondary-color: #e0f7fa;
+            --background-color: #f8fafc;
+            --text-primary: #334155;
+            --text-secondary: #64748b;
+            --accent-color: #a7f3d0;
+            --warm-accent: #fde68a;
+        }
+        
+        html {
+            scroll-behavior: auto;
+        }
+        
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--background-color);
+            color: var(--text-primary);
+        }
+        
+        .button_primary {
+            @apply bg-[var(--primary-color)] hover:bg-sky-500 text-white font-bold py-2 px-4 rounded-lg focus:outline-none ;
+        }
+        .button_secondary {
+            @apply bg-[var(--secondary-color)] hover:bg-sky-100 text-[var(--primary-color)] font-bold py-2 px-4 rounded-lg focus:outline-none ;
+        }
+        .input {
+            @apply shadow appearance-none border rounded-lg w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none  focus:border-[var(--primary-color)];
+        }
+        .typography_h1 {
+            @apply text-4xl font-bold text-[var(--text-primary)] mb-4;
+        }
+        .typography_h2 {
+            @apply text-3xl font-semibold text-[var(--text-primary)] mb-2;
+        }
+        .typography_h3 {
+            @apply text-2xl font-semibold text-[var(--text-primary)] mb-2;
+        }
+        .typography_body {
+            @apply text-base text-[var(--text-secondary)];
+        }
+        .section {
+            @apply mb-20;
+        }
+        
+        .section:first-of-type {
+            @apply mt-24 mb-20;
+        }
+        .section_title {
+            @apply typography_h2 text-center mb-12;
+        }
+        .service_card {
+            @apply bg-white rounded-xl shadow-xl p-10 flex flex-col items-center text-center transition-all duration-300 hover:-translate-y-2 hover:shadow-2xl border border-gray-200;
+            background: white !important;
+            opacity: 1 !important;
+            visibility: visible !important;
+            z-index: 1;
+            min-height: 280px;
+        }
+        .service_icon {
+            @apply text-5xl text-[var(--primary-color)];
+        }
+        .contact_form {
+             @apply bg-white rounded-xl shadow-lg p-8;
+        }
+        .contact_label {
+            @apply block text-gray-700 text-sm font-bold mb-2;
+        }
+        .contact_input {
+            @apply shadow appearance-none border rounded-lg w-full py-3 px-4 text-gray-700 leading-tight focus:outline-none  focus:border-[var(--primary-color)];
+        }
+        .contact_button {
+            @apply button_primary w-full;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(48, 186, 232, 0.3);
+        }
+        .contact_button:hover {
+            box-shadow: 0 6px 20px rgba(48, 186, 232, 0.4);
+            transform: translateY(-2px);
+        }
+        .footer {
+            @apply bg-[var(--secondary-color)] py-8 text-center text-[var(--text-secondary)];
+        }
+        
+        /* Animation classes */
+        .split-text {
+            overflow: hidden;
+            display: inline-block;
+        }
+        
+        .char {
+            display: inline-block;
+            transform: translateY(100%);
+        }
+        
+        
+        /* Improved form focus states */
+        .contact_input:focus {
+            box-shadow: 0 0 0 3px rgba(48, 186, 232, 0.1);
+        }
+        
+        /* Gradient text for headings */
+        .gradient-text {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #1e90ff 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        /* Gallery items */
+        .gallery-item {
+            opacity: 1;
+            visibility: visible;
+            z-index: 1;
+        }
+        
+        .gallery-item img {
+            transition: transform 0.3s ease;
+        }
+        
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+        
+        /* Sticky WhatsApp button for mobile */
+        .whatsapp-sticky {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            z-index: 1000;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+        
+        .whatsapp-sticky:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 20px rgba(37, 211, 102, 0.6);
+        }
+        
+        /* Show only on mobile devices */
+        @media (min-width: 768px) {
+            .whatsapp-sticky {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-[var(--background-color)] text-[var(--text-primary)]">
+<div class="relative flex size-full min-h-screen flex-col overflow-x-hidden">
+<header class="absolute top-0 left-0 right-0 z-10 px-10 py-5 flex items-center justify-between text-white" id="header">
+<div class="flex items-center gap-4 logo-container">
+<svg class="size-8 text-[var(--warm-accent)]" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path></svg>
+<h2 class="text-xl font-bold">Wonder Smiles</h2>
+</div>
+<nav class="hidden md:flex items-center gap-8 nav-links">
+<a class="font-medium hover:text-[var(--warm-accent)] transition-colors" href="#services">Services</a>
+<a class="font-medium hover:text-[var(--warm-accent)] transition-colors" href="#gallery">Gallery</a>
+<a class="font-medium hover:text-[var(--warm-accent)] transition-colors" href="#about">About Us</a>
+<a class="font-medium hover:text-[var(--warm-accent)] transition-colors" href="#contact">Contact</a>
+</nav>
+</header>
+<main class="flex-grow">
+<section class="relative h-screen flex items-center justify-center text-center bg-cover bg-center" style='background-image: linear-gradient(rgba(24, 52, 62, 0.5) 0%, rgba(24, 52, 62, 0.8) 100%), url("https://images.unsplash.com/photo-1629909613654-28e377c37b09?q=80&w=2068&auto=format&fit=crop");'>
+<div class="z-10 px-4 hero-content">
+<h1 class="text-5xl md:text-7xl font-black text-white leading-tight tracking-tighter hero-title">
+    <span class="hero-word">Coming</span> <span class="hero-word">Soon!</span>
+</h1>
+<p class="text-lg md:text-xl text-gray-200 mt-4 max-w-2xl mx-auto hero-subtitle">Dr. Chandrama Patil is excited to bring specialized pediatric and general dental care to your family in Bavdhan, Pune.</p>
+</div>
+<div class="absolute bottom-0 left-0 right-0 h-24 bg-gradient-to-t from-[var(--background-color)] to-transparent"></div>
+</section>
+<div class="container mx-auto px-6 lg:px-8 pt-16">
+<section class="section fade-section" id="services">
+<h2 class="section_title gradient-text mb-16">Our Services</h2><br><br>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-7xl mx-auto">
+<!-- Pediatric Services -->
+<div class="service_card service-item col-span-full lg:col-span-1">
+<div class="service_icon mb-6 p-6 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-full">
+<svg fill="currentColor" height="1em" viewBox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M171,71.42,149.54,80,171,88.57A8,8,0,1,1,165,103.42L128,88.61,91,103.42A8,8,0,1,1,85,88.57L106.46,80,85,71.42A8,8,0,1,1,91,56.57l37,14.81,37-14.81A8,8,0,1,1,171,71.42ZM224,79.75c0,42.72-8,75.4-14.69,95.28-8.73,25.8-20.63,45.49-32.65,54a15.69,15.69,0,0,1-15.95,1.41,16.09,16.09,0,0,1-9.18-13.36C150.68,205.58,146.48,168,128,168s-22.68,37.59-23.53,49.11a16.09,16.09,0,0,1-16,14.9,15.67,15.67,0,0,1-9.13-2.95c-12-8.53-23.92-28.22-32.65-54C40,155.15,32,122.47,32,79.75A56,56,0,0,1,88,24h80A56,56,0,0,1,224,79.75Zm-16,0A40,40,0,0,0,168,40H88A40,40,0,0,0,48,79.76c0,40.55,7.51,71.4,13.85,90.14,11.05,32.66,23,43.37,26.61,46C91.57,174.67,105.59,152,128,152s36.45,22.71,39.49,63.94h0c3.6-2.59,15.57-13.26,26.66-46C200.49,151.16,208,120.31,208,79.76Z"></path></svg>
+</div>
+<h3 class="typography_h3 text-[var(--primary-color)]">Pediatric Dental Services</h3>
+<div class="text-left space-y-2">
+<p class="typography_body font-semibold">• Routine Check-ups & Cleanings</p>
+<p class="typography_body font-semibold">• Preventive Care:</p>
+<p class="typography_body ml-4">- Fluoride Treatments</p>
+<p class="typography_body ml-4">- Protective Sealants</p>
+<p class="typography_body font-semibold">• Restorative Treatments:</p>
+<p class="typography_body ml-4">- Fillings for baby & permanent teeth</p>
+<p class="typography_body ml-4">- Crowns for damaged teeth</p>
+<p class="typography_body ml-4">- Space Maintainers</p>
+<p class="typography_body font-semibold">• Behavior Management</p>
+<p class="typography_body font-semibold">• Special Needs Children Care</p>
+</div>
+</div>
+
+<!-- General Services -->
+<div class="service_card service-item col-span-full lg:col-span-1">
+<div class="service_icon mb-6 p-6 bg-gradient-to-br from-cyan-50 to-blue-50 rounded-full">
+<svg fill="currentColor" height="1em" viewBox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216ZM80,108a12,12,0,1,1,12,12A12,12,0,0,1,80,108Zm96,0a12,12,0,1,1-12-12A12,12,0,0,1,176,108Zm-1.07,48c-10.29,17.79-27.4,28-46.93,28s-36.63-10.2-46.92-28a8,8,0,1,1,13.84-8c7.47,12.91,19.21,20,33.08,20s25.61-7.1,33.07-20a8,8,0,0,1,13.86,8Z"></path></svg>
+</div>
+<h3 class="typography_h3 text-[var(--primary-color)]">General Dental Services</h3>
+<div class="text-left space-y-2">
+<p class="typography_body font-semibold">• Cosmetic Dentistry:</p>
+<p class="typography_body ml-4">- Teeth Whitening</p>
+<p class="typography_body ml-4">- Veneers</p>
+<p class="typography_body font-semibold">• Restorations:</p>
+<p class="typography_body ml-4">- Fillings, Inlays & Onlays</p>
+<p class="typography_body font-semibold">• Tooth Extractions</p>
+<p class="typography_body font-semibold">• Root Canal Treatment</p>
+<p class="typography_body font-semibold">• Gum Disease Treatment:</p>
+<p class="typography_body ml-4">- Scaling & Root Planing</p>
+<p class="typography_body ml-4">- Gingivitis & Periodontitis Care</p>
+</div>
+</div>
+
+<!-- Emergency Care -->
+<div class="service_card service-item col-span-full lg:col-span-1">
+<div class="service_icon mb-6 p-6 bg-gradient-to-br from-red-50 to-orange-50 rounded-full">
+<svg fill="currentColor" height="1em" viewBox="0 0 256 256" width="1em" xmlns="http://www.w3.org/2000/svg"><path d="M216.57,39.43A80,80,0,0,0,103.43,152.57L39.43,216.57a12,12,0,0,0,17.14,17.14l64-64A80,80,0,0,0,216.57,39.43ZM96,160a56,56,0,1,1,79.2-79.2L152,104a8,8,0,0,1-11.31,0L120,83.31a8,8,0,0,1,11.31-11.31L152,92.69l17.37-17.37A56,56,0,0,1,96,160Z"></path></svg>
+</div>
+<h3 class="typography_h3 text-red-600">Emergency Dental Care</h3>
+<div class="text-left space-y-2">
+<p class="typography_body font-semibold">• Dental Injuries</p>
+<p class="typography_body font-semibold">• Severe Toothaches</p>
+<p class="typography_body font-semibold">• Sports Injury Treatment</p>
+<p class="typography_body font-semibold">• Trauma & Fractured Teeth</p>
+<p class="typography_body font-semibold">• Urgent Dental Issues</p>
+<p class="typography_body mt-4 text-center font-semibold text-red-600">📞 Call +91 9270418061</p>
+<p class="typography_body text-center text-sm">For immediate assistance</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Gallery Section -->
+<section class="section fade-section bg-gradient-to-br from-blue-50 via-cyan-50 to-teal-50 rounded-2xl p-8 md:p-12" id="gallery">
+<h2 class="section_title gradient-text mb-16">Our Work & Clinic</h2><br><br>
+<div class="grid md:grid-cols-2 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+<div class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+<img src="images/before-after-treatment.jpeg" alt="Before and After Smile Transformation" class="w-full h-64 object-cover"/>
+<div class="p-6">
+<h4 class="font-bold text-[var(--primary-color)] mb-2">Smile Transformations</h4>
+<p class="typography_body text-sm">Professional before & after results showcasing our comprehensive dental treatments</p>
+</div>
+</div>
+<div class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+<img src="images/clinic-with-children.jpeg" alt="Dr. Patil with young patients" class="w-full h-64 object-cover"/>
+<div class="p-6">
+<h4 class="font-bold text-[var(--primary-color)] mb-2">Happy Young Patients</h4>
+<p class="typography_body text-sm">Creating positive dental experiences for children with gentle, compassionate care</p>
+</div>
+</div>
+<div class="gallery-item bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-2">
+<img src="images/dental-procedures.jpeg" alt="Professional dental procedures" class="w-full h-64 object-cover"/>
+<div class="p-6">
+<h4 class="font-bold text-[var(--primary-color)] mb-2">Advanced Procedures</h4>
+<p class="typography_body text-sm">State-of-the-art dental treatments including sealants, restorations, and preventive care</p>
+</div>
+</div>
+</div>
+<div class="text-center mt-12">
+<p class="typography_body text-lg font-semibold text-[var(--text-primary)] mb-4">
+🌟 Specialized in pediatric dentistry with expertise in managing anxious patients
+</p>
+<p class="typography_body max-w-3xl mx-auto">
+Dr. Chandrama Patil combines advanced dental techniques with a gentle, patient-centered approach. 
+Her extensive experience with children and special healthcare needs ensures every patient receives personalized, 
+compassionate care in a comfortable environment.
+</p>
+</div>
+</section>
+
+<section class="section fade-section" id="about">
+<div class="flex flex-col md:flex-row items-center gap-12 max-w-4xl mx-auto">
+<img alt="Dr. Chandrama Patil" class="w-64 h-64 rounded-full object-cover shadow-lg about-image" src="images/dr-chandrama-patil.jpeg"/>
+<div class="text-center md:text-left about-text">
+<h2 class="typography_h2">Meet Dr. Chandrama Patil (Pampatwar)</h2>
+<div class="mb-4">
+<p class="text-sm font-semibold text-[var(--primary-color)]">BDS, MDS - Pediatric and Preventive Dentistry</p>
+<p class="text-xs text-[var(--text-secondary)]">Nair Hospital Dental College, Mumbai</p>
+</div>
+<p class="typography_body mb-4">Dr. Chandrama Patil is a highly skilled and compassionate pediatric and general dentist with a strong educational background from the prestigious Nair Hospital Dental College in Mumbai. Her passion lies in pediatric dentistry, where she specializes in treating children with empathy and exceptional care.</p>
+<p class="typography_body">Dr. Patil's expertise extends beyond routine dental procedures. She is particularly adept at managing extremely anxious and scared patients, creating a calm and comforting environment that helps them feel at ease. She also has specialized experience in providing dental care for children with special health care needs.</p>
+</div>
+</div>
+</section>
+<section class="section bg-gradient-to-br from-cyan-50 via-blue-50 to-sky-50 rounded-2xl p-8 md:p-12 text-center fade-section shadow-xl">
+<h2 class="section_title gradient-text">Early Inquiries</h2>
+<p class="typography_body max-w-2xl mx-auto mb-8">
+        Be among the first to experience Wonder Smiles! Contact us today to schedule a future appointment or to learn more about our services. We can't wait to welcome you to our dental family.
+    </p>
+<div class="flex flex-col justify-center items-center gap-6 contact-info">
+<div class="flex items-center gap-4 text-[var(--text-primary)]">
+<svg class="w-6 h-6 text-[var(--primary-color)] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M6.62 10.79a15.453 15.453 0 006.59 6.59l2.2-2.2a.996.996 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.96 21 3 13.04 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a.996.996 0 01-.24 1.01l-2.2 2.2z"></path>
+</svg>
+<a class="font-semibold hover:text-[var(--primary-color)] transition-colors text-lg" href="tel:+919270418061">+91 9270418061</a>
+</div>
+<div class="flex items-center gap-4 text-[var(--text-primary)]">
+<svg class="w-6 h-6 text-[var(--primary-color)] flex-shrink-0" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+<path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"></path>
+</svg>
+<a class="font-semibold hover:text-[var(--primary-color)] transition-colors text-lg break-all sm:break-normal" href="mailto:Wondersmilesdental@gmail.com">Wondersmilesdental@gmail.com</a>
+</div>
+</div>
+</section>
+<section class="section grid md:grid-cols-2 gap-16 items-center fade-section" id="contact">
+<div class="contact_form form-container">
+<h3 class="typography_h3 mb-6 text-center">Get in Touch</h3>
+<form action="#" class="space-y-6" method="POST">
+<div>
+<label class="contact_label" for="name">Name</label>
+<input class="contact_input" id="name" name="name" placeholder="Your Name" required="" type="text"/>
+</div>
+<div>
+<label class="contact_label" for="email">Email</label>
+<input class="contact_input" id="email" name="email" placeholder="Your Email" required="" type="email"/>
+</div>
+<div>
+<label class="contact_label" for="phone">Phone Number</label>
+<input class="contact_input" id="phone" name="phone" placeholder="Your Phone Number" type="tel"/>
+</div>
+<div>
+<label class="contact_label" for="message">Message</label>
+<textarea class="contact_input" id="message" name="message" placeholder="Your Message" rows="4"></textarea>
+</div>
+<div>
+<button class="contact_button" type="submit">Submit</button>
+</div>
+</form>
+</div>
+<div class="map-container">
+<div class="w-full h-96 rounded-xl overflow-hidden shadow-2xl border border-gray-200">
+<iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.3065898640895!2d73.7687!3d18.5157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMwJzU2LjUiTiA3M8KwNDYnMDcuMyJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"
+    width="100%" 
+    height="100%" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"
+    title="Wonder Smiles Dental Clinic Location">
+</iframe>
+</div>
+<div class="text-center mt-6 bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-xl">
+<p class="font-semibold text-gray-800 mb-2">📍 Bavdhan, Pune, Maharashtra, India</p>
+<p class="text-gray-600">📞 +91 9270418061</p>
+<p class="text-gray-600">✉️ Wondersmilesdental@gmail.com</p>
+</div>
+</div>
+</section>
+</div>
+</main>
+<footer class="footer">
+<div class="container mx-auto px-6">
+<div class="flex justify-center gap-6 mb-4 social-links">
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] transition-colors" href="https://wa.me/919270418061" target="_blank" title="WhatsApp">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74l23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z"></path>
+</svg>
+</a>
+<a class="text-[var(--text-secondary)] hover:text-[var(--primary-color)] transition-colors" href="https://instagram.com/dr.chandrama__patil" target="_blank" title="Instagram">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160ZM176,24H80A56.06,56.06,0,0,0,24,80v96a56.06,56.06,0,0,0,56,56h96a56.06,56.06,0,0,0,56-56V80A56.06,56.06,0,0,0,176,24Zm40,152a40,40,0,0,1-40,40H80a40,40,0,0,1-40-40V80A40,40,0,0,1,80,40h96a40,40,0,0,1,40,40ZM192,76a12,12,0,1,1-12-12A12,12,0,0,1,192,76Z"></path>
+</svg>
+</a>
+</div>
+<p class="typography_body">© 2024 Wonder Smiles. All rights reserved.</p>
+</div>
+</footer>
+
+<!-- Sticky WhatsApp Button for Mobile -->
+<a href="https://wa.me/919270418061" class="whatsapp-sticky" target="_blank" title="WhatsApp">
+<svg fill="currentColor" height="24" viewBox="0 0 256 256" width="24" xmlns="http://www.w3.org/2000/svg">
+<path d="M187.58,144.84l-32-16a8,8,0,0,0-8,.5l-14.69,9.8a40.55,40.55,0,0,1-16-16l9.8-14.69a8,8,0,0,0,.5-8l-16-32A8,8,0,0,0,104,64a40,40,0,0,0-40,40,88.1,88.1,0,0,0,88,88,40,40,0,0,0,40-40A8,8,0,0,0,187.58,144.84ZM152,176a72.08,72.08,0,0,1-72-72A24,24,0,0,1,99.29,80.46l11.48,23L101,118a8,8,0,0,0-.73,7.51,56.47,56.47,0,0,0,30.15,30.15A8,8,0,0,0,138,155l14.61-9.74l23,11.48A24,24,0,0,1,152,176ZM128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Z"></path>
+</svg>
+</a>
+
+</div>
+
+<script>
+// Initialize Lenis smooth scroll
+const lenis = new Lenis({
+    duration: 1.2,
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    direction: 'vertical',
+    gestureDirection: 'vertical',
+    smooth: true,
+    smoothTouch: false,
+    touchMultiplier: 2,
+    infinite: false,
+});
+
+function raf(time) {
+    lenis.raf(time);
+    requestAnimationFrame(raf);
+}
+requestAnimationFrame(raf);
+
+// Update scroll for anchor links
+document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+            lenis.scrollTo(target, {
+                offset: -80,
+                duration: 1.5
+            });
+        }
+    });
+});
+
+// Register GSAP plugins
+gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+// Update ScrollTrigger on Lenis scroll
+lenis.on('scroll', ScrollTrigger.update);
+
+// GSAP Animations
+document.addEventListener('DOMContentLoaded', () => {
+    
+    // Hero animations
+    const heroTimeline = gsap.timeline();
+    
+    // Split text animation for hero title
+    const heroWords = document.querySelectorAll('.hero-word');
+    heroTimeline.from(heroWords, {
+        y: 100,
+        opacity: 0,
+        duration: 1.2,
+        stagger: 0.2,
+        ease: "power4.out"
+    });
+    
+    // Hero subtitle animation
+    heroTimeline.from('.hero-subtitle', {
+        y: 30,
+        opacity: 0,
+        duration: 1,
+        ease: "power3.out"
+    }, "-=0.5");
+    
+    // Header animation
+    gsap.from('#header', {
+        y: -100,
+        opacity: 0,
+        duration: 1,
+        delay: 0.5,
+        ease: "power3.out"
+    });
+    
+    // Logo animation
+    gsap.from('.logo-container', {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        delay: 0.7,
+        ease: "power3.out"
+    });
+    
+    // Navigation links animation
+    gsap.from('.nav-links a', {
+        y: -20,
+        opacity: 0,
+        duration: 0.8,
+        stagger: 0.1,
+        delay: 0.9,
+        ease: "power3.out"
+    });
+    
+    // Scroll-triggered animations for sections
+    const fadeElements = document.querySelectorAll('.fade-section');
+    fadeElements.forEach((element) => {
+        gsap.from(element, {
+            y: 60,
+            opacity: 0,
+            duration: 1,
+            scrollTrigger: {
+                trigger: element,
+                start: "top 80%",
+                end: "bottom 20%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    });
+    
+    // Set service cards visible initially
+    gsap.set('.service-item', { opacity: 1, y: 0 });
+    
+    // Service cards stagger animation
+    gsap.fromTo('.service-item', 
+        {
+            y: 30,
+            opacity: 0.3
+        },
+        {
+            y: 0,
+            opacity: 1,
+            duration: 0.8,
+            stagger: 0.2,
+            scrollTrigger: {
+                trigger: '#services',
+                start: "top 80%",
+                toggleActions: "play none none none"
+            }
+        }
+    );
+    
+    // Gallery items animation
+    gsap.fromTo('.gallery-item', 
+        {
+            y: 40,
+            opacity: 0,
+            scale: 0.9
+        },
+        {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            duration: 0.8,
+            stagger: 0.15,
+            scrollTrigger: {
+                trigger: '#gallery',
+                start: "top 80%",
+                toggleActions: "play none none none"
+            }
+        }
+    );
+    
+    // About section animations
+    gsap.from('.about-image', {
+        x: -50,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '#about',
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    gsap.from('.about-text', {
+        x: 50,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '#about',
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    // Contact info animation
+    gsap.from('.contact-info > div', {
+        scale: 0.8,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.2,
+        scrollTrigger: {
+            trigger: '.contact-info',
+            start: "top 80%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    // Form animation
+    gsap.from('.form-container', {
+        x: -30,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '#contact',
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    // Map animation
+    gsap.from('.map-container', {
+        x: 30,
+        opacity: 0,
+        duration: 1,
+        scrollTrigger: {
+            trigger: '#contact',
+            start: "top 70%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    // Footer social links animation
+    gsap.from('.social-links a', {
+        y: 20,
+        opacity: 0,
+        duration: 0.6,
+        stagger: 0.1,
+        scrollTrigger: {
+            trigger: '.footer',
+            start: "top 90%",
+            toggleActions: "play none none reverse"
+        }
+    });
+    
+    // Refresh ScrollTrigger after all animations are set
+    ScrollTrigger.refresh();
+});
+</script>
+
+</body></html>
