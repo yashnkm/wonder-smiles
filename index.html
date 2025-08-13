@@ -177,8 +177,15 @@
 <div class="relative flex size-full min-h-screen flex-col overflow-x-hidden">
 <header class="absolute top-0 left-0 right-0 z-10 px-10 py-5 flex items-center justify-between text-white" id="header">
 <div class="flex items-center gap-4 logo-container">
-<svg class="size-8 text-[var(--warm-accent)]" fill="none" viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path d="M24 45.8096C19.6865 45.8096 15.4698 44.5305 11.8832 42.134C8.29667 39.7376 5.50128 36.3314 3.85056 32.3462C2.19985 28.361 1.76794 23.9758 2.60947 19.7452C3.451 15.5145 5.52816 11.6284 8.57829 8.5783C11.6284 5.52817 15.5145 3.45101 19.7452 2.60948C23.9758 1.76795 28.361 2.19986 32.3462 3.85057C36.3314 5.50129 39.7376 8.29668 42.134 11.8833C44.5305 15.4698 45.8096 19.6865 45.8096 24L24 24L24 45.8096Z" fill="currentColor"></path></svg>
+<!-- Desktop: Logo + Text -->
+<div class="hidden md:flex items-center gap-4">
+<img src="images/logo.png" alt="Wonder Smiles Logo" class="h-24 w-24 rounded-full border-2 border-white/30 p-1 bg-white/10">
 <h2 class="text-xl font-bold">Wonder Smiles</h2>
+</div>
+<!-- Mobile: Text Only, Centered -->
+<div class="md:hidden flex justify-center w-full">
+<h2 class="text-xl font-bold">Wonder Smiles</h2>
+</div>
 </div>
 <nav class="hidden md:flex items-center gap-8 nav-links">
 <a class="font-medium hover:text-[var(--warm-accent)] transition-colors" href="#services">Services</a>
@@ -233,8 +240,16 @@
 <p class="typography_body ml-4">- Veneers</p>
 <p class="typography_body font-semibold">• Restorations:</p>
 <p class="typography_body ml-4">- Fillings, Inlays & Onlays</p>
-<p class="typography_body font-semibold">• Tooth Extractions</p>
 <p class="typography_body font-semibold">• Root Canal Treatment</p>
+<p class="typography_body font-semibold">• Prosthodontic Full Mouth Rehabilitations:</p>
+<p class="typography_body ml-4">- Caps, Bridges, Dentures</p>
+<p class="typography_body font-semibold">• Dental Implants:</p>
+<p class="typography_body ml-4">- For missing permanent teeth</p>
+<p class="typography_body font-semibold">• Orthodontic Treatment:</p>
+<p class="typography_body ml-4">- Braces and aligners for crowded and malaligned teeth</p>
+<p class="typography_body font-semibold">• Oral Surgical Procedures:</p>
+<p class="typography_body ml-4">- Disimpactions etc.</p>
+<p class="typography_body font-semibold">• Tooth Extractions</p>
 <p class="typography_body font-semibold">• Gum Disease Treatment:</p>
 <p class="typography_body ml-4">- Scaling & Root Planing</p>
 <p class="typography_body ml-4">- Gingivitis & Periodontitis Care</p>
@@ -248,7 +263,6 @@
 </div>
 <h3 class="typography_h3 text-red-600">Emergency Dental Care</h3>
 <div class="text-left space-y-2">
-<p class="typography_body font-semibold">• Dental Injuries</p>
 <p class="typography_body font-semibold">• Severe Toothaches</p>
 <p class="typography_body font-semibold">• Sports Injury Treatment</p>
 <p class="typography_body font-semibold">• Trauma & Fractured Teeth</p>
@@ -288,7 +302,7 @@
 </div>
 <div class="text-center mt-12">
 <p class="typography_body text-lg font-semibold text-[var(--text-primary)] mb-4">
-🌟 Specialized in pediatric dentistry with expertise in managing anxious patients
+🌟 Specialized in pediatric dentistry with expertise in managing anxious children and adults
 </p>
 <p class="typography_body max-w-3xl mx-auto">
 Dr. Chandrama Patil combines advanced dental techniques with a gentle, patient-centered approach. 
@@ -360,7 +374,7 @@ compassionate care in a comfortable environment.
 <div class="map-container">
 <div class="w-full h-96 rounded-xl overflow-hidden shadow-2xl border border-gray-200">
 <iframe 
-    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.3065898640895!2d73.7687!3d18.5157!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMwJzU2LjUiTiA3M8KwNDYnMDcuMyJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3783.1!2d73.779745!3d18.521495!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTjCsDMxJzE3LjQiTiA3M8KwNDYnNDcuMSJF!5e0!3m2!1sen!2sin!4v1650000000000!5m2!1sen!2sin"
     width="100%" 
     height="100%" 
     style="border:0;" 
@@ -371,7 +385,7 @@ compassionate care in a comfortable environment.
 </iframe>
 </div>
 <div class="text-center mt-6 bg-gradient-to-r from-cyan-50 to-blue-50 p-4 rounded-xl">
-<p class="font-semibold text-gray-800 mb-2">📍 Bavdhan, Pune, Maharashtra, India</p>
+<p class="font-semibold text-gray-800 mb-2">📍 Wonder Smiles Dental Clinic, Bavdhan, Pune, Maharashtra, India</p>
 <p class="text-gray-600">📞 +91 9270418061</p>
 <p class="text-gray-600">✉️ Wondersmilesdental@gmail.com</p>
 </div>
